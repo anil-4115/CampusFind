@@ -1,4 +1,3 @@
-
 # CampusFind — Campus Lost & Found Portal
 
 CampusFind is a web-based Lost & Found Portal designed to help students and staff report lost belongings, publish found-item information, and browse reports through a centralized dashboard.
@@ -82,16 +81,14 @@ When this integration is configured, the backend reads and updates the JSON file
 
 ## 6. Project Structure
 
-The following is an example structure. Update it to match the actual files in the repository.
+The Express server serves the frontend directly from `public/`.
 
 ```text
 CampusFind/
 ├── public/
 │   ├── index.html
-│   ├── css/
-│   ├── js/
-│   └── assets/
-├── routes/
+│   ├── style.css
+│   └── script.js
 ├── data/
 │   └── reports.json
 ├── server.js
@@ -104,7 +101,7 @@ CampusFind/
 
 ### Prerequisites
 
-- Node.js
+- Node.js 18 or later (see `package.json`).
 - npm
 - Git
 - Visual Studio Code or another code editor
@@ -124,7 +121,7 @@ npm install
 
 ### Step 3: Configure Environment Variables
 
-If the backend uses GitHub-backed JSON storage, configure the required environment variables.
+Skip this step for local development with `data/reports.json`. For GitHub-backed storage, set the server-side variables below. Production expects GitHub storage; leave `NODE_ENV` unset during local development.
 
 ```env
 GITHUB_TOKEN=your_github_token
@@ -145,7 +142,7 @@ Only use variables that are supported by your backend implementation.
 npm start
 ```
 
-If a development script is configured in `package.json`, you can use:
+For a development server that restarts when code changes, use:
 
 ```bash
 npm run dev
@@ -155,18 +152,16 @@ Open the local URL displayed in the terminal.
 
 ## 8. API Endpoints
 
-The following endpoints should be verified against the actual backend implementation.
-
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/api/health` | Check API health |
-| GET | `/api/reports` | Retrieve reports |
-| GET | `/api/stats` | Retrieve dashboard statistics, if implemented |
-| POST | Report creation route | Create a report |
-| PUT/PATCH | Report update route | Update a report, if implemented |
-| DELETE | Report deletion route | Delete a report, if implemented |
+| GET | `/api/health` | Check server health and reported storage mode. |
+| GET | `/api/reports` | List reports; accepts `type`, `category`, and `search` query filters. |
+| GET | `/api/stats` | Get total, lost, and found report counts. |
+| POST | `/api/reports` | Create a report. |
+| PUT | `/api/reports/:id` | Update a report. |
+| DELETE | `/api/reports/:id` | Delete a report. |
 
-The exact HTTP methods and routes for creating, updating, and deleting reports depend on the implemented backend.
+For a local smoke check, open `http://localhost:3000/api/health`, browse the reports, then create, edit, and delete a report with fictional contact details.
 
 ## 9. Deployment
 
